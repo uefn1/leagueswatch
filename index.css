@@ -3,6 +3,7 @@
   --major:#22c55e; --major-bg:#163226; --lower:#64748b; --group:#3b82f6;
   --women:#ec4899; --women-bg:#3b1a2e;
   --free:#34d399; --paid:#fbbf24; --mixed:#a78bfa;
+  --live:#38bdf8; --full:#fb923c; --geo:#f87171;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 body { font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
@@ -140,18 +141,23 @@ body.gender-women .major-tag { background:var(--women); color:#fff; }
   background:#121a28; border:1px solid #2b3a55; border-radius:8px;
   padding:.2rem .45rem .2rem .3rem; font-size:.78rem;
 }
-.access-badge {
+.access-badge, .mode-badge, .geo-badge {
   font-size:.65rem; font-weight:700; padding:.1rem .35rem; border-radius:999px;
   letter-spacing:.02em;
 }
 .access-badge.access-free { background:#064e3b; color:var(--free); }
 .access-badge.access-paid { background:#451a03; color:var(--paid); }
 .access-badge.access-mixed { background:#2e1065; color:var(--mixed); }
+.mode-badge.mode-live { background:#0c4a6e; color:var(--live); }
+.mode-badge.mode-full { background:#7c2d12; color:var(--full); }
+.mode-badge.mode-both { background:#1e3a5f; color:#93c5fd; }
+.geo-badge { background:#7f1d1d; color:var(--geo); }
 .watch-name { color:var(--text); font-weight:600; }
 .watch-link {
   color:var(--accent); font-weight:600; text-decoration:none;
 }
 .watch-link:hover { text-decoration:underline; }
+.watch-geo { color:var(--geo); font-size:.72rem; }
 .watch-note { color:var(--muted); font-size:.72rem; }
 
 .empty { text-align:center; color:var(--muted); padding:2rem; line-height:1.6; }
