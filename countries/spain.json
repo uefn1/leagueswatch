@@ -6,8 +6,25 @@
       "name": "LaLiga",
       "group": true,
       "children": [
-        { "name": "LaLiga EA Sports", "gTier": 1, "teams": 20, "major": true },
-        { "name": "LaLiga Hypermotion", "gTier": 2, "teams": 22, "major": false }
+        {
+          "name": "LaLiga EA Sports",
+          "gTier": 1,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
+            { "name": "WOWOW", "access": "paid", "note": "時期により" }
+          ]
+        },
+        {
+          "name": "LaLiga Hypermotion",
+          "gTier": 2,
+          "teams": 22,
+          "major": false,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        }
       ]
     },
     {
@@ -59,8 +76,24 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "Copa del Rey", "nTier": true, "teams": 126, "major": true },
-        { "name": "Supercopa de España", "nTier": true, "teams": 4, "major": true },
+        {
+          "name": "Copa del Rey",
+          "nTier": true,
+          "teams": 126,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" }
+          ]
+        },
+        {
+          "name": "Supercopa de España",
+          "nTier": true,
+          "teams": 4,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid" }
+          ]
+        },
         { "name": "Copa Federación", "nTier": true, "teams": 32, "major": false }
       ]
     }
@@ -70,7 +103,15 @@
       "name": "Liga F",
       "group": true,
       "children": [
-        { "name": "Liga F", "gTier": 1, "teams": 16, "major": true },
+        {
+          "name": "Liga F",
+          "gTier": 1,
+          "teams": 16,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        },
         { "name": "Primera Federación Femenina", "gTier": 2, "teams": 28, "major": false },
         { "name": "Segunda Federación Femenina", "gTier": 3, "teams": 48, "major": false }
       ]
