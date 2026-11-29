@@ -12,8 +12,8 @@
           "teams": 20,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "全試合配信" },
-            { "name": "ABEMA", "access": "mixed", "note": "一部無料・有料" }
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による", "note": "公式主要配信" },
+            { "name": "ABEMA", "access": "mixed", "mode": "both", "geo": "主に日本", "note": "一部試合" }
           ]
         },
         {
@@ -22,7 +22,7 @@
           "teams": 20,
           "major": false,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         },
         {
@@ -31,7 +31,7 @@
           "teams": 20,
           "major": false,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         }
       ]
@@ -46,7 +46,7 @@
           "teams": 16,
           "major": false,
           "watch": [
-            { "name": "YouTube", "access": "free", "note": "クラブ公式など一部" }
+            { "name": "YouTube（クラブ公式等）", "access": "free", "mode": "fullMatch", "note": "クラブによりフルマッチ公開" }
           ]
         }
       ]
@@ -102,8 +102,8 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "J SPORTS", "access": "paid", "note": "一部中継" },
-            { "name": "YouTube", "access": "free", "note": "一部試合" }
+            { "name": "J SPORTS", "access": "paid", "mode": "both", "geo": "主に日本", "note": "一部試合" },
+            { "name": "YouTube", "access": "free", "mode": "fullMatch", "note": "一部試合のフルマッチ" }
           ]
         },
         {
@@ -112,8 +112,8 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "J SPORTS", "access": "paid", "note": "一部中継" },
-            { "name": "YouTube", "access": "free", "note": "一部試合" }
+            { "name": "J SPORTS", "access": "paid", "mode": "both", "geo": "主に日本", "note": "一部試合" },
+            { "name": "YouTube", "access": "free", "mode": "fullMatch", "note": "一部試合のフルマッチ" }
           ]
         },
         { "name": "高円宮杯 JFA U-18サッカープリンスリーグ（各地域）", "gTier": 2, "teams": 100, "major": false },
@@ -142,8 +142,8 @@
           "teams": 48,
           "major": true,
           "watch": [
-            { "name": "日本テレビ系列", "access": "free", "note": "決勝など地上波" },
-            { "name": "NHK", "access": "free", "note": "一部試合" }
+            { "name": "日本テレビ系列", "access": "free", "mode": "both", "geo": "主に日本", "note": "決勝など" },
+            { "name": "NHK", "access": "free", "mode": "both", "geo": "主に日本", "note": "一部試合" }
           ]
         },
         { "name": "インターハイ（全国高校総体）", "nTier": true, "teams": 48, "major": false },
@@ -161,8 +161,8 @@
           "teams": 88,
           "major": true,
           "watch": [
-            { "name": "NHK", "access": "free", "note": "準決勝・決勝など" },
-            { "name": "DAZN", "access": "paid", "note": "一部〜準々決勝以降" }
+            { "name": "NHK", "access": "free", "mode": "both", "geo": "主に日本", "note": "準決勝・決勝など" },
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による", "note": "一部〜後半ラウンド" }
           ]
         },
         {
@@ -171,7 +171,7 @@
           "teams": 20,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         },
         {
@@ -180,8 +180,8 @@
           "teams": 2,
           "major": false,
           "watch": [
-            { "name": "フジテレビ系列", "access": "free", "note": "地上波中継" },
-            { "name": "DAZN", "access": "paid" }
+            { "name": "フジテレビ系列", "access": "free", "mode": "both", "geo": "主に日本" },
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         },
         { "name": "全国社会人サッカー選手権大会", "nTier": true, "teams": 32, "major": false },
@@ -200,7 +200,7 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         },
         {
@@ -209,7 +209,7 @@
           "teams": 12,
           "major": false,
           "watch": [
-            { "name": "YouTube", "access": "free", "note": "クラブ公式など" }
+            { "name": "YouTube（クラブ公式等）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
           ]
         },
         { "name": "なでしこリーグ2部", "gTier": 3, "teams": 12, "major": false }
@@ -235,7 +235,7 @@
           "teams": 48,
           "major": true,
           "watch": [
-            { "name": "NHK", "access": "free", "note": "決勝など" }
+            { "name": "NHK", "access": "free", "mode": "both", "geo": "主に日本", "note": "決勝など" }
           ]
         }
       ]
@@ -250,8 +250,8 @@
           "teams": 48,
           "major": true,
           "watch": [
-            { "name": "NHK", "access": "free", "note": "準決勝・決勝など" },
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "NHK", "access": "free", "mode": "both", "geo": "主に日本", "note": "準決勝・決勝など" },
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による", "note": "一部試合" }
           ]
         },
         {
@@ -260,7 +260,7 @@
           "teams": 12,
           "major": false,
           "watch": [
-            { "name": "DAZN", "access": "paid" }
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         }
       ]
