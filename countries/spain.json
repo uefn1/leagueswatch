@@ -12,8 +12,7 @@
           "teams": 20,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
-            { "name": "WOWOW", "access": "paid", "note": "時期により" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる", "note": "Movistar / DAZN / ESPN 等" }
           ]
         },
         {
@@ -22,7 +21,7 @@
           "teams": 22,
           "major": false,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         }
       ]
@@ -82,7 +81,7 @@
           "teams": 126,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         {
@@ -91,7 +90,7 @@
           "teams": 4,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "Copa Federación", "nTier": true, "teams": 32, "major": false }
@@ -109,7 +108,7 @@
           "teams": 16,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "Primera Federación Femenina", "gTier": 2, "teams": 28, "major": false },
