@@ -6,14 +6,31 @@
       "name": "Premier League",
       "group": true,
       "children": [
-        { "name": "Premier League", "gTier": 1, "teams": 20, "major": true }
+        {
+          "name": "Premier League",
+          "gTier": 1,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
+            { "name": "WOWOW", "access": "paid", "note": "一部・時期により" }
+          ]
+        }
       ]
     },
     {
       "name": "EFL",
       "group": true,
       "children": [
-        { "name": "EFL Championship", "gTier": 1, "teams": 24, "major": false },
+        {
+          "name": "EFL Championship",
+          "gTier": 1,
+          "teams": 24,
+          "major": false,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        },
         { "name": "EFL League One", "gTier": 2, "teams": 24, "major": false },
         { "name": "EFL League Two", "gTier": 3, "teams": 24, "major": false }
       ]
@@ -89,7 +106,15 @@
         { "name": "U18 Premier League North", "gTier": 1, "teams": 13, "major": true },
         { "name": "U18 Premier League South", "gTier": 1, "teams": 13, "major": true },
         { "name": "U18 Professional Development League", "gTier": 2, "teams": 20, "major": false },
-        { "name": "FA Youth Cup", "nTier": true, "teams": 400, "major": true }
+        {
+          "name": "FA Youth Cup",
+          "nTier": true,
+          "teams": 400,
+          "major": true,
+          "watch": [
+            { "name": "YouTube", "access": "free", "note": "公式配信ありの回" }
+          ]
+        }
       ]
     },
     {
@@ -106,8 +131,25 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "FA Cup", "nTier": true, "teams": 732, "major": true },
-        { "name": "EFL Cup", "nTier": true, "teams": 92, "major": true },
+        {
+          "name": "FA Cup",
+          "nTier": true,
+          "teams": 732,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
+            { "name": "NHK", "access": "free", "note": "決勝など一部" }
+          ]
+        },
+        {
+          "name": "EFL Cup",
+          "nTier": true,
+          "teams": 92,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        },
         { "name": "EFL Trophy", "nTier": true, "teams": 64, "major": false },
         { "name": "FA Trophy", "nTier": true, "teams": 320, "major": false },
         { "name": "FA Vase", "nTier": true, "teams": 600, "major": false },
@@ -120,7 +162,15 @@
       "name": "WSL / Championship",
       "group": true,
       "children": [
-        { "name": "Barclays Women's Super League", "gTier": 1, "teams": 12, "major": true },
+        {
+          "name": "Barclays Women's Super League",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部〜主要試合" }
+          ]
+        },
         { "name": "Women's Championship", "gTier": 2, "teams": 12, "major": false },
         { "name": "FA Women's National League", "gTier": 3, "teams": 48, "major": false }
       ]
@@ -129,7 +179,15 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "Women's FA Cup", "nTier": true, "teams": 400, "major": true },
+        {
+          "name": "Women's FA Cup",
+          "nTier": true,
+          "teams": 400,
+          "major": true,
+          "watch": [
+            { "name": "BBC / YouTube", "access": "free", "note": "英国内・一部国際配信" }
+          ]
+        },
         { "name": "FA Women's League Cup", "nTier": true, "teams": 24, "major": false }
       ]
     }
