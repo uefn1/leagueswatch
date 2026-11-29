@@ -21,17 +21,20 @@ function isMajor(l) {
   return false;
 }
 
-function normalizeWatch(list) {
-  if (!Array.isArray(list)) return [];
-  return list
-    .filter(w => w && (w.name || w.platform))
-    .map(w => ({
-      name: String(w.name || w.platform || '').trim(),
-      access: normalizeAccess(w.access || w.type),
-      note: w.note ? String(w.note).trim() : '',
-      url: w.url ? String(w.url).trim() : ''
-    }))
-    .filter(w => w.name);
+/**
+ * 視聴エントリは次のいずれかを満たすものだけを収録する前提:
+ * - ライブ配信があり、アーカイブもある (mode: live | both)
+ * - フルマッチ映像がある (mode: fullMatch | both)
+ * ハイライトのみは対象外。視聴元の国・地域は想定しない。
+ * 地域制限がある場合のみ geo を付ける。
+ */
+function normalizeMode(v) {
+  const s = String(v || '').toLowerCase().replace(/[_\s-]+/g, '');
+  if (s === 'live' || s === 'ライブ' || s === 'livestream') return 'live';
+  if (s === 'fullmatch' || s === 'full' || s === 'vod' || s === 'フルマッチ') return 'fullMatch';
+  if (s === 'both' || s === 'all' || s === 'ライブアーカイブ') return 'both';
+  // 旧データ互換: mode 無しでも access があれば both 扱い（後でデータ側を更新）
+  return 'both';
 }
 
 function normalizeAccess(v) {
@@ -39,6 +42,26 @@ function normalizeAccess(v) {
   if (s === 'free' || s === '無料') return 'free';
   if (s === 'mixed' || s === '一部無料' || s === 'hybrid') return 'mixed';
   return 'paid';
+}
+
+function normalizeWatch(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(w => w && (w.name || w.platform))
+    .map(w => {
+      const mode = normalizeMode(w.mode);
+      // live / fullMatch / both のみ許可（ハイライトのみ等は除外）
+      if (mode !== 'live' && mode !== 'fullMatch' && mode !== 'both') return null;
+      return {
+        name: String(w.name || w.platform || '').trim(),
+        access: normalizeAccess(w.access || w.type),
+        mode,
+        geo: w.geo != null && String(w.geo).trim() ? String(w.geo).trim() : '',
+        note: w.note ? String(w.note).trim() : '',
+        url: w.url ? String(w.url).trim() : ''
+      };
+    })
+    .filter(w => w && w.name);
 }
 
 function normalizeLeaf(c, teamMap) {
@@ -84,6 +107,9 @@ function matchAccessFilter(l, af) {
   if (af === 'paid') return watches.some(w => w.access === 'paid');
   if (af === 'mixed') return watches.some(w => w.access === 'mixed');
   if (af === 'has') return watches.length > 0;
+  if (af === 'live') return watches.some(w => w.mode === 'live' || w.mode === 'both');
+  if (af === 'fullMatch') return watches.some(w => w.mode === 'fullMatch' || w.mode === 'both');
+  if (af === 'geo') return watches.some(w => !!w.geo);
   return true;
 }
 
@@ -148,7 +174,8 @@ function leafMatches(l, q, onlyMajor, tf, af) {
   if ((l.teamList || []).some(t => String(t).toLowerCase().includes(q))) return true;
   return (l.watch || []).some(w =>
     String(w.name || '').toLowerCase().includes(q) ||
-    String(w.note || '').toLowerCase().includes(q)
+    String(w.note || '').toLowerCase().includes(q) ||
+    String(w.geo || '').toLowerCase().includes(q)
   );
 }
 
@@ -217,17 +244,40 @@ function accessCls(access) {
   return 'access-paid';
 }
 
+function modeLabel(mode) {
+  if (mode === 'live') return 'ライブ+アーカイブ';
+  if (mode === 'fullMatch') return 'フルマッチ';
+  return 'ライブ+フル';
+}
+
+function modeCls(mode) {
+  if (mode === 'live') return 'mode-live';
+  if (mode === 'fullMatch') return 'mode-full';
+  return 'mode-both';
+}
+
 function watchHtml(list) {
   if (!list || !list.length) return '';
   const items = list.map(w => {
-    const badge = '<span class="access-badge ' + accessCls(w.access) + '">' + accessLabel(w.access) + '</span>';
+    const parts = [];
+    parts.push('<span class="access-badge ' + accessCls(w.access) + '">' + accessLabel(w.access) + '</span>');
+    parts.push('<span class="mode-badge ' + modeCls(w.mode) + '">' + modeLabel(w.mode) + '</span>');
+    if (w.geo) {
+      parts.push('<span class="geo-badge" title="地域制限">地域制限</span>');
+    }
     const name = w.url
       ? '<a class="watch-link" href="' + escapeAttr(w.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(w.name) + '</a>'
       : '<span class="watch-name">' + escapeHtml(w.name) + '</span>';
-    const note = w.note ? '<span class="watch-note">' + escapeHtml(w.note) + '</span>' : '';
-    return '<span class="watch-item">' + badge + name + note + '</span>';
+    parts.push(name);
+    if (w.geo) {
+      parts.push('<span class="watch-geo">' + escapeHtml(w.geo) + '</span>');
+    }
+    if (w.note) {
+      parts.push('<span class="watch-note">' + escapeHtml(w.note) + '</span>');
+    }
+    return '<span class="watch-item">' + parts.join('') + '</span>';
   }).join('');
-  return '<div class="watch-row" title="視聴できる主な配信・放送">' +
+  return '<div class="watch-row" title="ライブ（アーカイブあり）またはフルマッチがある配信">' +
     '<span class="watch-label">視聴</span>' +
     '<div class="watch-list">' + items + '</div>' +
   '</div>';
