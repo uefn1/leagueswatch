@@ -1,4 +1,4 @@
-# footleagues
+# leagueswatch
 
 世界の国・地域別サッカーリーグ一覧。データはすべて `countries/*.json` から読み込み、`index.html` / `index.js` / `index.css` で表示します。
 
