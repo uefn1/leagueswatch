@@ -6,16 +6,49 @@
       "name": "Jリーグ",
       "group": true,
       "children": [
-        { "name": "J1リーグ", "gTier": 1, "teams": 20, "major": true },
-        { "name": "J2リーグ", "gTier": 2, "teams": 20, "major": false },
-        { "name": "J3リーグ", "gTier": 3, "teams": 20, "major": false }
+        {
+          "name": "J1リーグ",
+          "gTier": 1,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "全試合配信" },
+            { "name": "ABEMA", "access": "mixed", "note": "一部無料・有料" }
+          ]
+        },
+        {
+          "name": "J2リーグ",
+          "gTier": 2,
+          "teams": 20,
+          "major": false,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+          ]
+        },
+        {
+          "name": "J3リーグ",
+          "gTier": 3,
+          "teams": 20,
+          "major": false,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+          ]
+        }
       ]
     },
     {
       "name": "JFL",
       "group": true,
       "children": [
-        { "name": "JFL（日本フットボールリーグ）", "gTier": 1, "teams": 16, "major": false }
+        {
+          "name": "JFL（日本フットボールリーグ）",
+          "gTier": 1,
+          "teams": 16,
+          "major": false,
+          "watch": [
+            { "name": "YouTube", "access": "free", "note": "クラブ公式など一部" }
+          ]
+        }
       ]
     },
     {
@@ -63,8 +96,26 @@
       "name": "年齢制限 U-18",
       "group": true,
       "children": [
-        { "name": "高円宮杯 JFA U-18サッカープレミアリーグ EAST", "gTier": 1, "teams": 12, "major": true },
-        { "name": "高円宮杯 JFA U-18サッカープレミアリーグ WEST", "gTier": 1, "teams": 12, "major": true },
+        {
+          "name": "高円宮杯 JFA U-18サッカープレミアリーグ EAST",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "J SPORTS", "access": "paid", "note": "一部中継" },
+            { "name": "YouTube", "access": "free", "note": "一部試合" }
+          ]
+        },
+        {
+          "name": "高円宮杯 JFA U-18サッカープレミアリーグ WEST",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "J SPORTS", "access": "paid", "note": "一部中継" },
+            { "name": "YouTube", "access": "free", "note": "一部試合" }
+          ]
+        },
         { "name": "高円宮杯 JFA U-18サッカープリンスリーグ（各地域）", "gTier": 2, "teams": 100, "major": false },
         { "name": "Jユースカップ", "nTier": true, "teams": 40, "major": false },
         { "name": "日本クラブユースサッカー選手権（U-18）", "nTier": true, "teams": 48, "major": false }
@@ -85,7 +136,16 @@
       "name": "年齢制限 高校・中学",
       "group": true,
       "children": [
-        { "name": "全国高校サッカー選手権大会", "nTier": true, "teams": 48, "major": true },
+        {
+          "name": "全国高校サッカー選手権大会",
+          "nTier": true,
+          "teams": 48,
+          "major": true,
+          "watch": [
+            { "name": "日本テレビ系列", "access": "free", "note": "決勝など地上波" },
+            { "name": "NHK", "access": "free", "note": "一部試合" }
+          ]
+        },
         { "name": "インターハイ（全国高校総体）", "nTier": true, "teams": 48, "major": false },
         { "name": "全国高等学校総合体育大会サッカー競技大会", "nTier": true, "teams": 48, "major": false },
         { "name": "全国中学校サッカー大会", "nTier": true, "teams": 32, "major": false }
@@ -95,9 +155,35 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "天皇杯 JFA 全日本サッカー選手権大会", "nTier": true, "teams": 88, "major": true },
-        { "name": "JリーグYBCルヴァンカップ", "nTier": true, "teams": 20, "major": true },
-        { "name": "FUJIFILM SUPER CUP", "nTier": true, "teams": 2, "major": false },
+        {
+          "name": "天皇杯 JFA 全日本サッカー選手権大会",
+          "nTier": true,
+          "teams": 88,
+          "major": true,
+          "watch": [
+            { "name": "NHK", "access": "free", "note": "準決勝・決勝など" },
+            { "name": "DAZN", "access": "paid", "note": "一部〜準々決勝以降" }
+          ]
+        },
+        {
+          "name": "JリーグYBCルヴァンカップ",
+          "nTier": true,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+          ]
+        },
+        {
+          "name": "FUJIFILM SUPER CUP",
+          "nTier": true,
+          "teams": 2,
+          "major": false,
+          "watch": [
+            { "name": "フジテレビ系列", "access": "free", "note": "地上波中継" },
+            { "name": "DAZN", "access": "paid" }
+          ]
+        },
         { "name": "全国社会人サッカー選手権大会", "nTier": true, "teams": 32, "major": false },
         { "name": "全国地域サッカーチャンピオンズリーグ", "nTier": true, "teams": 12, "major": false }
       ]
@@ -108,8 +194,24 @@
       "name": "WE / なでしこ",
       "group": true,
       "children": [
-        { "name": "WEリーグ", "gTier": 1, "teams": 12, "major": true },
-        { "name": "なでしこリーグ1部", "gTier": 2, "teams": 12, "major": false },
+        {
+          "name": "WEリーグ",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+          ]
+        },
+        {
+          "name": "なでしこリーグ1部",
+          "gTier": 2,
+          "teams": 12,
+          "major": false,
+          "watch": [
+            { "name": "YouTube", "access": "free", "note": "クラブ公式など" }
+          ]
+        },
         { "name": "なでしこリーグ2部", "gTier": 3, "teams": 12, "major": false }
       ]
     },
@@ -127,15 +229,40 @@
       "children": [
         { "name": "全日本女子ユース（U-18）サッカー選手権", "nTier": true, "teams": 32, "major": true },
         { "name": "全日本女子ユース（U-15）サッカー選手権", "nTier": true, "teams": 32, "major": false },
-        { "name": "全国高校女子サッカー選手権大会", "nTier": true, "teams": 48, "major": true }
+        {
+          "name": "全国高校女子サッカー選手権大会",
+          "nTier": true,
+          "teams": 48,
+          "major": true,
+          "watch": [
+            { "name": "NHK", "access": "free", "note": "決勝など" }
+          ]
+        }
       ]
     },
     {
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "皇后杯 JFA 全日本女子サッカー選手権大会", "nTier": true, "teams": 48, "major": true },
-        { "name": "WEリーグカップ", "nTier": true, "teams": 12, "major": false }
+        {
+          "name": "皇后杯 JFA 全日本女子サッカー選手権大会",
+          "nTier": true,
+          "teams": 48,
+          "major": true,
+          "watch": [
+            { "name": "NHK", "access": "free", "note": "準決勝・決勝など" },
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        },
+        {
+          "name": "WEリーグカップ",
+          "nTier": true,
+          "teams": 12,
+          "major": false,
+          "watch": [
+            { "name": "DAZN", "access": "paid" }
+          ]
+        }
       ]
     }
   ]
