@@ -2,6 +2,7 @@ const app = document.getElementById('app');
 const search = document.getElementById('search');
 const majorOnly = document.getElementById('majorOnly');
 const tierFilter = document.getElementById('tierFilter');
+const accessFilter = document.getElementById('accessFilter');
 const tabsEl = document.querySelector('.tabs');
 
 let data = [];
@@ -20,6 +21,26 @@ function isMajor(l) {
   return false;
 }
 
+function normalizeWatch(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(w => w && (w.name || w.platform))
+    .map(w => ({
+      name: String(w.name || w.platform || '').trim(),
+      access: normalizeAccess(w.access || w.type),
+      note: w.note ? String(w.note).trim() : '',
+      url: w.url ? String(w.url).trim() : ''
+    }))
+    .filter(w => w.name);
+}
+
+function normalizeAccess(v) {
+  const s = String(v || '').toLowerCase();
+  if (s === 'free' || s === '無料') return 'free';
+  if (s === 'mixed' || s === '一部無料' || s === 'hybrid') return 'mixed';
+  return 'paid';
+}
+
 function normalizeLeaf(c, teamMap) {
   const hasG = c.gTier != null && c.gTier !== '' && !Number.isNaN(Number(c.gTier));
   const leaf = {
@@ -28,7 +49,8 @@ function normalizeLeaf(c, teamMap) {
     major: false,
     teamList: (teamMap && teamMap[c.name]) || [],
     gTier: hasG ? Number(c.gTier) : null,
-    nTier: !hasG
+    nTier: !hasG,
+    watch: normalizeWatch(c.watch)
   };
   leaf.major = isMajor({ ...c, gTier: leaf.gTier });
   return leaf;
@@ -51,6 +73,17 @@ function matchTierFilter(l, tf) {
     const n = Number(tf.slice(1));
     return !l.nTier && l.gTier != null && Number(l.gTier) === n;
   }
+  return true;
+}
+
+function matchAccessFilter(l, af) {
+  if (!af) return true;
+  const watches = l.watch || [];
+  if (!watches.length) return af === 'unknown';
+  if (af === 'free') return watches.some(w => w.access === 'free');
+  if (af === 'paid') return watches.some(w => w.access === 'paid');
+  if (af === 'mixed') return watches.some(w => w.access === 'mixed');
+  if (af === 'has') return watches.length > 0;
   return true;
 }
 
@@ -97,21 +130,26 @@ function flattenLeaves(entries) {
   return out;
 }
 
-function entryMatches(e, q, onlyMajor, tf) {
+function entryMatches(e, q, onlyMajor, tf, af) {
   if (e.group) {
-    const kids = (e.children || []).filter(l => leafMatches(l, q, onlyMajor, tf));
+    const kids = (e.children || []).filter(l => leafMatches(l, q, onlyMajor, tf, af));
     return kids.length ? { ...e, children: kids } : null;
   }
-  return leafMatches(e, q, onlyMajor, tf) ? e : null;
+  return leafMatches(e, q, onlyMajor, tf, af) ? e : null;
 }
 
-function leafMatches(l, q, onlyMajor, tf) {
+function leafMatches(l, q, onlyMajor, tf, af) {
   if (onlyMajor && !l.major) return false;
   if (!matchTierFilter(l, tf)) return false;
+  if (!matchAccessFilter(l, af)) return false;
   if (!q) return true;
   const name = (l.name || '').toLowerCase();
-  return name.includes(q) ||
-    (l.teamList || []).some(t => String(t).toLowerCase().includes(q));
+  if (name.includes(q)) return true;
+  if ((l.teamList || []).some(t => String(t).toLowerCase().includes(q))) return true;
+  return (l.watch || []).some(w =>
+    String(w.name || '').toLowerCase().includes(q) ||
+    String(w.note || '').toLowerCase().includes(q)
+  );
 }
 
 function setGender(next) {
@@ -167,6 +205,34 @@ async function load() {
   }
 }
 
+function accessLabel(access) {
+  if (access === 'free') return '無料';
+  if (access === 'mixed') return '一部無料';
+  return '有料';
+}
+
+function accessCls(access) {
+  if (access === 'free') return 'access-free';
+  if (access === 'mixed') return 'access-mixed';
+  return 'access-paid';
+}
+
+function watchHtml(list) {
+  if (!list || !list.length) return '';
+  const items = list.map(w => {
+    const badge = '<span class="access-badge ' + accessCls(w.access) + '">' + accessLabel(w.access) + '</span>';
+    const name = w.url
+      ? '<a class="watch-link" href="' + escapeAttr(w.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(w.name) + '</a>'
+      : '<span class="watch-name">' + escapeHtml(w.name) + '</span>';
+    const note = w.note ? '<span class="watch-note">' + escapeHtml(w.note) + '</span>' : '';
+    return '<span class="watch-item">' + badge + name + note + '</span>';
+  }).join('');
+  return '<div class="watch-row" title="視聴できる主な配信・放送">' +
+    '<span class="watch-label">視聴</span>' +
+    '<div class="watch-list">' + items + '</div>' +
+  '</div>';
+}
+
 function leagueEl(l) {
   const el = document.createElement('div');
   el.className = 'league' + (l.major ? ' major-league' : '');
@@ -179,6 +245,7 @@ function leagueEl(l) {
       '<span class="league-name">' + escapeHtml(l.name) + '</span>' +
       '<span class="league-teams">' + (l.teams != null ? l.teams + ' チーム' : '') + '</span>' +
     '</div>' +
+    watchHtml(l.watch) +
     (chips ? '<div class="teams">' + chips + '</div>' : '');
   return el;
 }
@@ -191,17 +258,23 @@ function escapeHtml(s) {
     .replace(/"/g, '"');
 }
 
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, '&#39;');
+}
+
 function groupEl(g, forceOpen) {
   const details = document.createElement('details');
   details.className = 'league-group';
   if (forceOpen) details.open = true;
 
   const majorN = (g.children || []).filter(c => c.major).length;
+  const watchN = (g.children || []).filter(c => (c.watch || []).length).length;
   details.innerHTML =
     '<summary class="group-summary">' +
       '<span class="group-name">' + escapeHtml(g.name) + '</span>' +
       '<span class="group-meta">' + (g.children || []).length + ' リーグ' +
-        (majorN ? ' · 主要 ' + majorN : '') + '</span>' +
+        (majorN ? ' · 主要 ' + majorN : '') +
+        (watchN ? ' · 視聴 ' + watchN : '') + '</span>' +
       '<span class="chev">▶</span>' +
     '</summary><div class="group-body"></div>';
   const body = details.querySelector('.group-body');
@@ -225,7 +298,8 @@ function render() {
   const q = (search.value || '').trim().toLowerCase();
   const onlyMajor = !!(majorOnly && majorOnly.checked);
   const tf = tierFilter ? tierFilter.value : '';
-  const forceOpen = !!(q || onlyMajor || tf);
+  const af = accessFilter ? accessFilter.value : '';
+  const forceOpen = !!(q || onlyMajor || tf || af);
 
   app.innerHTML = '';
   let shown = 0;
@@ -240,13 +314,14 @@ function render() {
     const countryHit = q && String(c.country || '').toLowerCase().includes(q);
     const filtered = [];
     for (const e of entries) {
-      const m = entryMatches(e, countryHit ? '' : q, onlyMajor, tf);
+      const m = entryMatches(e, countryHit ? '' : q, onlyMajor, tf, af);
       if (m) filtered.push(m);
     }
     if (!filtered.length) continue;
 
     const allLeaves = flattenLeaves(entries);
     const majorCount = allLeaves.filter(l => l.major).length;
+    const watchCount = allLeaves.filter(l => (l.watch || []).length).length;
 
     const div = document.createElement('div');
     div.className = 'country' + (forceOpen ? ' open' : '');
@@ -254,7 +329,8 @@ function render() {
       '<div class="country-head">' +
         '<span class="flag">' + (c.flag || '') + '</span>' +
         '<h2>' + escapeHtml(c.country) + '</h2>' +
-        '<span class="count">主要 ' + majorCount + ' / 全 ' + allLeaves.length + '</span>' +
+        '<span class="count">主要 ' + majorCount + ' / 全 ' + allLeaves.length +
+          (watchCount ? ' · 視聴 ' + watchCount : '') + '</span>' +
         '<span class="chev">▶</span>' +
       '</div>' +
       '<div class="leagues"></div>';
@@ -297,5 +373,6 @@ if (tabsEl) {
 if (search) search.addEventListener('input', render);
 if (majorOnly) majorOnly.addEventListener('change', render);
 if (tierFilter) tierFilter.addEventListener('change', render);
+if (accessFilter) accessFilter.addEventListener('change', render);
 
 load();
