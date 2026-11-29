@@ -9,22 +9,30 @@
 <body>
 <header>
   <h1>⚽ Football Leagues</h1>
-  <p>国別サッカーリーグ一覧（G tier / N Tier）</p>
+  <p>国別サッカーリーグ一覧（G tier / N Tier）· 視聴情報</p>
 </header>
 <div class="tabs" role="tablist">
   <button type="button" class="tab active" data-gender="men" role="tab" aria-selected="true">男子</button>
   <button type="button" class="tab" data-gender="women" role="tab" aria-selected="false">女子</button>
 </div>
 <div class="toolbar">
-  <input id="search" type="search" placeholder="国名・リーグ名で検索…">
+  <input id="search" type="search" placeholder="国名・リーグ名・配信名で検索…">
   <label class="filter-check"><input type="checkbox" id="majorOnly"> 主要リーグのみ</label>
   <select id="tierFilter" title="G tier / N Tier で絞り込み">
-    <option value="">すべて</option>
+    <option value="">ティア: すべて</option>
     <option value="g1">G Tier 1</option>
     <option value="g2">G Tier 2</option>
     <option value="g3">G Tier 3</option>
     <option value="g4+">G Tier 4+</option>
     <option value="n">N Tier</option>
+  </select>
+  <select id="accessFilter" title="視聴の有料/無料で絞り込み">
+    <option value="">視聴: すべて</option>
+    <option value="has">視聴情報あり</option>
+    <option value="free">無料あり</option>
+    <option value="paid">有料あり</option>
+    <option value="mixed">一部無料あり</option>
+    <option value="unknown">視聴情報なし</option>
   </select>
 </div>
 <main id="app"><div class="empty">読み込み中…</div></main>
