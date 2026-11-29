@@ -6,8 +6,25 @@
       "name": "Bundesliga",
       "group": true,
       "children": [
-        { "name": "Bundesliga", "gTier": 1, "teams": 18, "major": true },
-        { "name": "2. Bundesliga", "gTier": 2, "teams": 18, "major": false }
+        {
+          "name": "Bundesliga",
+          "gTier": 1,
+          "teams": 18,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
+            { "name": "スカパー!", "access": "paid", "note": "時期・パッケージによる" }
+          ]
+        },
+        {
+          "name": "2. Bundesliga",
+          "gTier": 2,
+          "teams": 18,
+          "major": false,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        }
       ]
     },
     {
@@ -70,7 +87,15 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "DFB-Pokal", "nTier": true, "teams": 64, "major": true },
+        {
+          "name": "DFB-Pokal",
+          "nTier": true,
+          "teams": 64,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" }
+          ]
+        },
         { "name": "DFL-Supercup", "nTier": true, "teams": 2, "major": false }
       ]
     }
@@ -80,7 +105,15 @@
       "name": "Frauen-Bundesliga",
       "group": true,
       "children": [
-        { "name": "Frauen-Bundesliga", "gTier": 1, "teams": 12, "major": true },
+        {
+          "name": "Frauen-Bundesliga",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+          ]
+        },
         { "name": "2. Frauen-Bundesliga", "gTier": 2, "teams": 14, "major": false },
         { "name": "Regionalliga Frauen", "gTier": 3, "teams": 50, "major": false }
       ]
