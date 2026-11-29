@@ -12,8 +12,7 @@
           "teams": 18,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
-            { "name": "スカパー!", "access": "paid", "note": "時期・パッケージによる" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる", "note": "Sky / DAZN / ESPN 等" }
           ]
         },
         {
@@ -22,7 +21,7 @@
           "teams": 18,
           "major": false,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         }
       ]
@@ -93,7 +92,7 @@
           "teams": 64,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "DFL-Supercup", "nTier": true, "teams": 2, "major": false }
@@ -111,7 +110,7 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "2. Frauen-Bundesliga", "gTier": 2, "teams": 14, "major": false },
