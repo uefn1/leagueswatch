@@ -9,14 +9,14 @@
 <body>
 <header>
   <h1>⚽ Football Leagues</h1>
-  <p>国別サッカーリーグ一覧（G tier / N Tier）· 視聴情報</p>
+  <p>国別サッカーリーグ一覧 · ライブ/フルマッチ視聴情報</p>
 </header>
 <div class="tabs" role="tablist">
   <button type="button" class="tab active" data-gender="men" role="tab" aria-selected="true">男子</button>
   <button type="button" class="tab" data-gender="women" role="tab" aria-selected="false">女子</button>
 </div>
 <div class="toolbar">
-  <input id="search" type="search" placeholder="国名・リーグ名・配信名で検索…">
+  <input id="search" type="search" placeholder="国名・リーグ名・配信名・地域制限で検索…">
   <label class="filter-check"><input type="checkbox" id="majorOnly"> 主要リーグのみ</label>
   <select id="tierFilter" title="G tier / N Tier で絞り込み">
     <option value="">ティア: すべて</option>
@@ -26,12 +26,15 @@
     <option value="g4+">G Tier 4+</option>
     <option value="n">N Tier</option>
   </select>
-  <select id="accessFilter" title="視聴の有料/無料で絞り込み">
+  <select id="accessFilter" title="視聴情報で絞り込み">
     <option value="">視聴: すべて</option>
     <option value="has">視聴情報あり</option>
+    <option value="live">ライブ+アーカイブあり</option>
+    <option value="fullMatch">フルマッチあり</option>
     <option value="free">無料あり</option>
     <option value="paid">有料あり</option>
     <option value="mixed">一部無料あり</option>
+    <option value="geo">地域制限あり</option>
     <option value="unknown">視聴情報なし</option>
   </select>
 </div>
