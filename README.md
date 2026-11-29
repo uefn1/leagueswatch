@@ -23,7 +23,8 @@
 - **G Tier / N Tier** … グループ内の序列をバッジ表示
 - **親グループのプルダウン** … `group: true` + `children` で階層表示
 - **主要リーグ** … `major: true` で強調
-- **検索・フィルタ** … 国名・リーグ名検索、主要のみ、G/N Tier 絞り込み
+- **視聴情報** … `watch` で配信・放送先と有料/無料を表示
+- **検索・フィルタ** … 国名・リーグ名・配信名検索、主要のみ、G/N Tier、視聴（無料/有料）絞り込み
 
 ## ティア定義
 
@@ -33,6 +34,38 @@
 | **N Tier** | `nTier: true` | グループ内に明確な上下がない |
 
 ※ 旧フィールド `tier` は廃止済みです。
+
+## 視聴情報（watch）
+
+末端リーグに任意で `watch` 配列を付けます。**日本からの視聴**を主な想定にしています。
+
+```json
+{
+  "name": "J1リーグ",
+  "gTier": 1,
+  "teams": 20,
+  "major": true,
+  "watch": [
+    { "name": "DAZN", "access": "paid", "note": "全試合配信" },
+    { "name": "ABEMA", "access": "mixed", "note": "一部無料・有料", "url": "https://abema.tv/" }
+  ]
+}
+```
+
+| キー | 説明 |
+|------|------|
+| `name` | 配信・放送サービスの名前（必須） |
+| `access` | `free`（無料） / `paid`（有料） / `mixed`（一部無料） |
+| `note` | 補足（任意） |
+| `url` | リンク（任意。あるとクリック可能） |
+
+画面上では **無料 / 有料 / 一部無料** のバッジ付きで表示されます。ツールバーの「視聴」フィルタで絞り込めます。
+
+**収録状況（初期）**
+
+- 日本・イングランド・ドイツ・スペインの主要リーグ・カップに追記済み
+- その他の国は未設定（フィルタ「視聴情報なし」で確認可）
+- 放送権は頻繁に変わるため **概算・参考情報** です。最新は各公式・配信サービスで確認してください
 
 ## 収録範囲
 
@@ -53,13 +86,13 @@
 ## ディレクトリ
 
 ```
-footleagues/
-├── index.html          # UI（男子/女子タブ・検索）
+leagueswatch/
+├── index.html          # UI（男子/女子タブ・検索・視聴フィルタ）
 ├── index.js            # JSON 読込・描画
 ├── index.css           # スタイル
 ├── countries/
 │   ├── index.json      # 国一覧（code / 国名・旗）… 211件
-│   ├── japan.json      # 各国データ
+│   ├── japan.json      # 各国データ（watch 任意）
 │   ├── brazil.json
 │   └── …
 └── README.md
@@ -76,16 +109,16 @@ footleagues/
       "name": "Jリーグ",
       "group": true,
       "children": [
-        { "name": "J1リーグ", "gTier": 1, "teams": 20, "major": true },
+        {
+          "name": "J1リーグ",
+          "gTier": 1,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid", "note": "全試合配信" }
+          ]
+        },
         { "name": "J2リーグ", "gTier": 2, "teams": 20, "major": false }
-      ]
-    },
-    {
-      "name": "ユース・年齢制限",
-      "group": true,
-      "children": [
-        { "name": "高円宮杯 JFA U-18サッカープレミアリーグ", "gTier": 1, "teams": 24, "major": true },
-        { "name": "全国高校サッカー選手権大会", "nTier": true, "teams": 48, "major": true }
       ]
     }
   ],
@@ -94,7 +127,15 @@ footleagues/
       "name": "WE / なでしこ",
       "group": true,
       "children": [
-        { "name": "WEリーグ", "gTier": 1, "teams": 12, "major": true }
+        {
+          "name": "WEリーグ",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "DAZN", "access": "paid" }
+          ]
+        }
       ]
     }
   ]
@@ -113,6 +154,7 @@ footleagues/
 | `nTier` | 序列なし（`true`） |
 | `major` | 主要リーグフラグ |
 | `teams` | おおよそのクラブ数 |
+| `watch` | 視聴先配列（任意。上記参照） |
 
 ## 国の追加手順
 
@@ -130,7 +172,8 @@ python -m http.server 8080
 
 ## 注意
 
-- チーム数・リーグ名は概算・通称を含むことがあります
+- チーム数・リーグ名・視聴先は概算・通称を含むことがあります
+- 放送・配信権はシーズンごとに変わるため、最新情報は公式・各サービスで確認してください
 - 小規模協会は1部中心の簡略データです
 - 女子・ユースは主要国中心です
 - `womenLeagues` 未設定の国は女子タブに表示されません
