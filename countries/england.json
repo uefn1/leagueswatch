@@ -12,8 +12,7 @@
           "teams": 20,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
-            { "name": "WOWOW", "access": "paid", "note": "一部・時期により" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる", "note": "Sky / TNT / NBC / DAZN 等" }
           ]
         }
       ]
@@ -28,7 +27,7 @@
           "teams": 24,
           "major": false,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "EFL League One", "gTier": 2, "teams": 24, "major": false },
@@ -112,7 +111,7 @@
           "teams": 400,
           "major": true,
           "watch": [
-            { "name": "YouTube", "access": "free", "note": "公式配信ありの回" }
+            { "name": "YouTube（公式）", "access": "free", "mode": "fullMatch", "note": "回によりフルマッチ公開" }
           ]
         }
       ]
@@ -137,8 +136,8 @@
           "teams": 732,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "日本向け主要配信" },
-            { "name": "NHK", "access": "free", "note": "決勝など一部" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" },
+            { "name": "BBC / 公共放送（一部）", "access": "free", "mode": "both", "geo": "英国内など", "note": "決勝など限定" }
           ]
         },
         {
@@ -147,7 +146,7 @@
           "teams": 92,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "EFL Trophy", "nTier": true, "teams": 64, "major": false },
@@ -168,7 +167,7 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "note": "一部〜主要試合" }
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         { "name": "Women's Championship", "gTier": 2, "teams": 12, "major": false },
@@ -185,7 +184,7 @@
           "teams": 400,
           "major": true,
           "watch": [
-            { "name": "BBC / YouTube", "access": "free", "note": "英国内・一部国際配信" }
+            { "name": "BBC / YouTube（公式）", "access": "free", "mode": "both", "geo": "配信範囲は回による", "note": "一部試合" }
           ]
         },
         { "name": "FA Women's League Cup", "nTier": true, "teams": 24, "major": false }
