@@ -12,6 +12,7 @@
           "teams": 20,
           "major": true,
           "watch": [
+            { "name": "CazéTV（YouTube）", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "毎節1試合程度（サブライセンス）" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる", "note": "Sky / TNT / NBC / DAZN 等" }
           ]
         }
@@ -38,7 +39,15 @@
       "name": "National League（5〜6部）",
       "group": true,
       "children": [
-        { "name": "National League", "gTier": 1, "teams": 24, "major": false },
+        {
+          "name": "National League",
+          "gTier": 1,
+          "teams": 24,
+          "major": false,
+          "watch": [
+            { "name": "DAZN Football（YouTube）", "access": "free", "mode": "both", "geo": "配信範囲は回による", "note": "一部試合のフルマッチライブ" }
+          ]
+        },
         { "name": "National League North", "gTier": 2, "teams": 24, "major": false },
         { "name": "National League South", "gTier": 2, "teams": 24, "major": false }
       ]
@@ -92,7 +101,15 @@
       "name": "年齢制限 U-21 / U-23",
       "group": true,
       "children": [
-        { "name": "Premier League 2（U-21）", "gTier": 1, "teams": 26, "major": true },
+        {
+          "name": "Premier League 2（U-21）",
+          "gTier": 1,
+          "teams": 26,
+          "major": true,
+          "watch": [
+            { "name": "YouTube（公式）", "access": "free", "mode": "both", "note": "一部試合ライブ" }
+          ]
+        },
         { "name": "Professional Development League（U-21）", "gTier": 2, "teams": 20, "major": false },
         { "name": "Premier League International Cup", "nTier": true, "teams": 24, "major": false },
         { "name": "EFL Trophy（U-21枠）", "nTier": true, "teams": 16, "major": false }
@@ -136,8 +153,8 @@
           "teams": 732,
           "major": true,
           "watch": [
-            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" },
-            { "name": "BBC / 公共放送（一部）", "access": "free", "mode": "both", "geo": "英国内など", "note": "決勝など限定" }
+            { "name": "BBC / ITVX", "access": "free", "mode": "both", "geo": "英国内（TVライセンス等）", "note": "決勝など選定試合" },
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
         {
@@ -167,6 +184,7 @@
           "teams": 12,
           "major": true,
           "watch": [
+            { "name": "Barclays WSL公式（YouTube）", "access": "free", "mode": "both", "note": "公式チャンネルで無料配信あり" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
