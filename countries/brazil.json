@@ -6,7 +6,17 @@
       "name": "Brasileirão（全国）",
       "group": true,
       "children": [
-        { "name": "Série A", "gTier": 1, "teams": 20, "major": true },
+        {
+          "name": "Série A",
+          "gTier": 1,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "CazéTV（YouTube）", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "選定試合の無料ライブ" },
+            { "name": "Globo / 地上波", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "週末の主要カードなど" },
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
+          ]
+        },
         { "name": "Série B", "gTier": 2, "teams": 20, "major": false },
         { "name": "Série C", "gTier": 3, "teams": 20, "major": false },
         { "name": "Série D", "gTier": 4, "teams": 64, "major": false }
@@ -16,8 +26,24 @@
       "name": "州選手権（主要）",
       "group": true,
       "children": [
-        { "name": "Paulistão（サンパウロ州）", "nTier": true, "teams": 16, "major": true },
-        { "name": "Carioca（リオデジャネイロ州）", "nTier": true, "teams": 12, "major": true },
+        {
+          "name": "Paulistão（サンパウロ州）",
+          "nTier": true,
+          "teams": 16,
+          "major": true,
+          "watch": [
+            { "name": "CazéTV / 地上波", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "一部試合" }
+          ]
+        },
+        {
+          "name": "Carioca（リオデジャネイロ州）",
+          "nTier": true,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "CazéTV / 地上波", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "一部試合" }
+          ]
+        },
         { "name": "Mineiro（ミナスジェライス州）", "nTier": true, "teams": 12, "major": false },
         { "name": "Gaúcho（リオグランデ・ド・スル州）", "nTier": true, "teams": 12, "major": false },
         { "name": "Paranaense（パラナ州）", "nTier": true, "teams": 12, "major": false },
@@ -79,7 +105,15 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "Copa do Brasil", "nTier": true, "teams": 92, "major": true },
+        {
+          "name": "Copa do Brasil",
+          "nTier": true,
+          "teams": 92,
+          "major": true,
+          "watch": [
+            { "name": "CazéTV / 地上波", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "後半ラウンド中心" }
+          ]
+        },
         { "name": "Copa do Nordeste", "nTier": true, "teams": 16, "major": false },
         { "name": "Copa Verde", "nTier": true, "teams": 24, "major": false }
       ]
