@@ -12,7 +12,9 @@
           "teams": 20,
           "major": true,
           "watch": [
-            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による", "note": "公式主要配信" },
+            { "name": "DAZN Freemium", "access": "free", "mode": "both", "geo": "主に日本", "note": "毎節各2試合程度（登録のみ）" },
+            { "name": "J.LEAGUE International（YouTube）", "access": "free", "mode": "both", "geo": "国際向け・一部試合", "note": "海外向け無料ライブあり" },
+            { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による", "note": "全試合" },
             { "name": "ABEMA", "access": "mixed", "mode": "both", "geo": "主に日本", "note": "一部試合" }
           ]
         },
@@ -22,6 +24,7 @@
           "teams": 20,
           "major": false,
           "watch": [
+            { "name": "DAZN Freemium", "access": "free", "mode": "both", "geo": "主に日本", "note": "毎節各2試合程度" },
             { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         },
@@ -31,6 +34,7 @@
           "teams": 20,
           "major": false,
           "watch": [
+            { "name": "DAZN Freemium", "access": "free", "mode": "both", "geo": "主に日本", "note": "毎節各2試合程度" },
             { "name": "DAZN", "access": "paid", "mode": "both", "geo": "契約地域による" }
           ]
         }
@@ -102,8 +106,8 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "J SPORTS", "access": "paid", "mode": "both", "geo": "主に日本", "note": "一部試合" },
-            { "name": "YouTube", "access": "free", "mode": "fullMatch", "note": "一部試合のフルマッチ" }
+            { "name": "YouTube", "access": "free", "mode": "fullMatch", "note": "一部試合のフルマッチ" },
+            { "name": "J SPORTS", "access": "paid", "mode": "both", "geo": "主に日本", "note": "一部試合" }
           ]
         },
         {
@@ -112,8 +116,8 @@
           "teams": 12,
           "major": true,
           "watch": [
-            { "name": "J SPORTS", "access": "paid", "mode": "both", "geo": "主に日本", "note": "一部試合" },
-            { "name": "YouTube", "access": "free", "mode": "fullMatch", "note": "一部試合のフルマッチ" }
+            { "name": "YouTube", "access": "free", "mode": "fullMatch", "note": "一部試合のフルマッチ" },
+            { "name": "J SPORTS", "access": "paid", "mode": "both", "geo": "主に日本", "note": "一部試合" }
           ]
         },
         { "name": "高円宮杯 JFA U-18サッカープリンスリーグ（各地域）", "gTier": 2, "teams": 100, "major": false },
