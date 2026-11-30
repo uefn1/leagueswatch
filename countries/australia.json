@@ -21,9 +21,33 @@
       "name": "National Premier Leagues",
       "group": true,
       "children": [
-        { "name": "NPL NSW", "nTier": true, "teams": 16, "major": false },
-        { "name": "NPL Victoria", "nTier": true, "teams": 14, "major": false },
-        { "name": "NPL Queensland", "nTier": true, "teams": 12, "major": false },
+        {
+          "name": "NPL NSW",
+          "nTier": true,
+          "teams": 16,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブによりホーム戦を公開" }
+          ]
+        },
+        {
+          "name": "NPL Victoria",
+          "nTier": true,
+          "teams": 14,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
+        {
+          "name": "NPL Queensland",
+          "nTier": true,
+          "teams": 12,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
         { "name": "NPL Western Australia", "nTier": true, "teams": 12, "major": false },
         { "name": "NPL South Australia", "nTier": true, "teams": 12, "major": false },
         { "name": "NPL Tasmania", "nTier": true, "teams": 8, "major": false },
@@ -77,7 +101,15 @@
       "name": "NPL Women",
       "group": true,
       "children": [
-        { "name": "NPL Women（各州）", "nTier": true, "teams": 80, "major": false }
+        {
+          "name": "NPL Women（各州）",
+          "nTier": true,
+          "teams": 80,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        }
       ]
     }
   ]
