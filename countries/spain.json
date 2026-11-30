@@ -12,6 +12,7 @@
           "teams": 20,
           "major": true,
           "watch": [
+            { "name": "CazéTV（YouTube）", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "全380試合を無料配信（権利期間は長期契約）" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる", "note": "Movistar / DAZN / ESPN 等" }
           ]
         },
