@@ -50,7 +50,8 @@
           "teams": 16,
           "major": false,
           "watch": [
-            { "name": "YouTube（クラブ公式等）", "access": "free", "mode": "fullMatch", "note": "クラブによりフルマッチ公開" }
+            { "name": "JFL Official Channel（YouTube）", "access": "free", "mode": "both", "note": "クラブ配信がない試合は原則すべて無料ライブ＋アーカイブ" },
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "both", "note": "沼津・浦安・枚方・大分など複数クラブがホームを配信" }
           ]
         }
       ]
@@ -59,8 +60,24 @@
       "name": "地域リーグ（5部）",
       "group": true,
       "children": [
-        { "name": "関東サッカーリーグ", "nTier": true, "teams": 12, "major": false },
-        { "name": "関西サッカーリーグ", "nTier": true, "teams": 8, "major": false },
+        {
+          "name": "関東サッカーリーグ",
+          "nTier": true,
+          "teams": 12,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・地域配信）", "access": "free", "mode": "fullMatch", "note": "クラブ・大会によりフルマッチ公開" }
+          ]
+        },
+        {
+          "name": "関西サッカーリーグ",
+          "nTier": true,
+          "teams": 8,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・地域配信）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
         { "name": "東海社会人サッカーリーグ", "nTier": true, "teams": 10, "major": false },
         { "name": "九州サッカーリーグ", "nTier": true, "teams": 10, "major": false },
         { "name": "中国サッカーリーグ", "nTier": true, "teams": 10, "major": false },
@@ -90,8 +107,24 @@
       "name": "学生・大学",
       "group": true,
       "children": [
-        { "name": "全日本大学サッカー選手権", "nTier": true, "teams": 24, "major": false },
-        { "name": "関東大学サッカーリーグ", "nTier": true, "teams": 24, "major": false },
+        {
+          "name": "全日本大学サッカー選手権",
+          "nTier": true,
+          "teams": 24,
+          "major": false,
+          "watch": [
+            { "name": "YouTube / 大会公式", "access": "free", "mode": "both", "note": "一部試合ライブ・アーカイブ" }
+          ]
+        },
+        {
+          "name": "関東大学サッカーリーグ",
+          "nTier": true,
+          "teams": 24,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（リーグ・大学公式）", "access": "free", "mode": "fullMatch", "note": "一部試合" }
+          ]
+        },
         { "name": "関西学生サッカーリーグ", "nTier": true, "teams": 16, "major": false },
         { "name": "総理大臣杯全日本大学サッカートーナメント", "nTier": true, "teams": 16, "major": false }
       ]
@@ -189,7 +222,15 @@
           ]
         },
         { "name": "全国社会人サッカー選手権大会", "nTier": true, "teams": 32, "major": false },
-        { "name": "全国地域サッカーチャンピオンズリーグ", "nTier": true, "teams": 12, "major": false }
+        {
+          "name": "全国地域サッカーチャンピオンズリーグ",
+          "nTier": true,
+          "teams": 12,
+          "major": false,
+          "watch": [
+            { "name": "JFL Official Channel（YouTube）", "access": "free", "mode": "both", "note": "入替戦含む無料配信あり" }
+          ]
+        }
       ]
     }
   ],
@@ -213,10 +254,18 @@
           "teams": 12,
           "major": false,
           "watch": [
-            { "name": "YouTube（クラブ公式等）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+            { "name": "なでしこリーグチャンネル（YouTube）", "access": "free", "mode": "both", "note": "全試合実況付きライブ＋アーカイブ" }
           ]
         },
-        { "name": "なでしこリーグ2部", "gTier": 3, "teams": 12, "major": false }
+        {
+          "name": "なでしこリーグ2部",
+          "gTier": 3,
+          "teams": 12,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・リーグ）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        }
       ]
     },
     {
