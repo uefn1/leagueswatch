@@ -12,6 +12,8 @@
           "teams": 18,
           "major": true,
           "watch": [
+            { "name": "Bundesliga公式（YouTube）", "access": "free", "mode": "both", "geo": "英・アイルランド・ミャンマー等", "note": "金曜開催の試合を無料配信" },
+            { "name": "CazéTV（YouTube）", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "週数試合" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる", "note": "Sky / DAZN / ESPN 等" }
           ]
         },
@@ -21,6 +23,7 @@
           "teams": 18,
           "major": false,
           "watch": [
+            { "name": "Bundesliga公式（YouTube）", "access": "free", "mode": "both", "geo": "英・アイルランド・ミャンマー等", "note": "金曜開催の試合を無料配信" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         }
@@ -66,7 +69,15 @@
       "name": "年齢制限 A-Junioren（U-19）",
       "group": true,
       "children": [
-        { "name": "A-Junioren Bundesliga Nord/Nordost", "gTier": 1, "teams": 14, "major": true },
+        {
+          "name": "A-Junioren Bundesliga Nord/Nordost",
+          "gTier": 1,
+          "teams": 14,
+          "major": true,
+          "watch": [
+            { "name": "German Football（YouTube）", "access": "free", "mode": "both", "note": "一部U-19試合" }
+          ]
+        },
         { "name": "A-Junioren Bundesliga West", "gTier": 1, "teams": 14, "major": true },
         { "name": "A-Junioren Bundesliga Süd/Südwest", "gTier": 1, "teams": 14, "major": true },
         { "name": "Regionalliga A-Junioren", "gTier": 2, "teams": 80, "major": false },
