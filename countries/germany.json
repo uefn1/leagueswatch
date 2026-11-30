@@ -23,7 +23,7 @@
           "teams": 18,
           "major": false,
           "watch": [
-            { "name": "Bundesliga公式（YouTube）", "access": "free", "mode": "both", "geo": "英・アイルランド・ミャンマー等", "note": "金曜開催の試合を無料配信" },
+            { "name": "Bundesliga公式（YouTube）", "access": "free", "mode": "both", "geo": "英・アイルランド・米国・インド等（約46カ国）", "note": "多くのカードを無料ライブ（独・墺・瑞は制限）" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         }
@@ -33,18 +33,68 @@
       "name": "3. Liga",
       "group": true,
       "children": [
-        { "name": "3. Liga", "gTier": 1, "teams": 20, "major": false }
+        {
+          "name": "3. Liga",
+          "gTier": 1,
+          "teams": 20,
+          "major": false,
+          "watch": [
+            { "name": "German Football（YouTube）", "access": "free", "mode": "both", "note": "選定試合のフルマッチライブ・アーカイブ" },
+            { "name": "ARD / 第3チャンネル", "access": "free", "mode": "both", "geo": "主にドイツ", "note": "シーズン約60試合程度が無料放送・メデアテーク" },
+            { "name": "MagentaSport", "access": "paid", "mode": "both", "geo": "主にドイツ", "note": "全試合" }
+          ]
+        }
       ]
     },
     {
       "name": "Regionalliga（4部）",
       "group": true,
       "children": [
-        { "name": "Regionalliga Nord", "nTier": true, "teams": 18, "major": false },
-        { "name": "Regionalliga Nordost", "nTier": true, "teams": 18, "major": false },
-        { "name": "Regionalliga West", "nTier": true, "teams": 18, "major": false },
-        { "name": "Regionalliga Südwest", "nTier": true, "teams": 18, "major": false },
-        { "name": "Regionalliga Bayern", "nTier": true, "teams": 18, "major": false }
+        {
+          "name": "Regionalliga Nord",
+          "nTier": true,
+          "teams": 18,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブによりホーム戦を公開" }
+          ]
+        },
+        {
+          "name": "Regionalliga Nordost",
+          "nTier": true,
+          "teams": 18,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
+        {
+          "name": "Regionalliga West",
+          "nTier": true,
+          "teams": 18,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
+        {
+          "name": "Regionalliga Südwest",
+          "nTier": true,
+          "teams": 18,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
+        {
+          "name": "Regionalliga Bayern",
+          "nTier": true,
+          "teams": 18,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ公式）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        }
       ]
     },
     {
@@ -88,7 +138,15 @@
       "name": "年齢制限 B/C-Junioren",
       "group": true,
       "children": [
-        { "name": "B-Junioren Bundesliga（U-17）", "gTier": 1, "teams": 42, "major": true },
+        {
+          "name": "B-Junioren Bundesliga（U-17）",
+          "gTier": 1,
+          "teams": 42,
+          "major": true,
+          "watch": [
+            { "name": "Sky Sport 無料ストリーム / YouTube", "access": "free", "mode": "both", "geo": "主にドイツ", "note": "週1本程度のトップゲーム" }
+          ]
+        },
         { "name": "C-Junioren Regionalliga（U-15）", "gTier": 1, "teams": 60, "major": false },
         { "name": "D/E-Junioren（U-13 / U-11）", "nTier": true, "teams": 200, "major": false }
       ]
@@ -103,6 +161,7 @@
           "teams": 64,
           "major": true,
           "watch": [
+            { "name": "ARD / ZDF / RTL（一部）", "access": "free", "mode": "both", "geo": "主にドイツ", "note": "選定試合が地上波無料" },
             { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
           ]
         },
