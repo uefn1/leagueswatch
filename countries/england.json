@@ -45,21 +45,70 @@
           "teams": 24,
           "major": false,
           "watch": [
-            { "name": "DAZN Football（YouTube）", "access": "free", "mode": "both", "geo": "配信範囲は回による", "note": "一部試合のフルマッチライブ" }
+            { "name": "DAZN Football / National League（YouTube・X・TikTok）", "access": "free", "mode": "both", "note": "週末に複数試合を無料フルマッチ配信" },
+            { "name": "DAZN National League TV", "access": "paid", "mode": "both", "geo": "契約地域による", "note": "より多くの試合" }
           ]
         },
-        { "name": "National League North", "gTier": 2, "teams": 24, "major": false },
-        { "name": "National League South", "gTier": 2, "teams": 24, "major": false }
+        {
+          "name": "National League North",
+          "gTier": 2,
+          "teams": 24,
+          "major": false,
+          "watch": [
+            { "name": "YouTube / クラブ公式", "access": "free", "mode": "fullMatch", "note": "クラブ・配信枠によりフルマッチ" }
+          ]
+        },
+        {
+          "name": "National League South",
+          "gTier": 2,
+          "teams": 24,
+          "major": false,
+          "watch": [
+            { "name": "YouTube / クラブ公式", "access": "free", "mode": "fullMatch", "note": "クラブ・配信枠によりフルマッチ" }
+          ]
+        }
       ]
     },
     {
       "name": "Step 3（7部）",
       "group": true,
       "children": [
-        { "name": "Northern Premier League Premier", "nTier": true, "teams": 22, "major": false },
-        { "name": "Southern League Premier Central", "nTier": true, "teams": 22, "major": false },
-        { "name": "Southern League Premier South", "nTier": true, "teams": 22, "major": false },
-        { "name": "Isthmian League Premier", "nTier": true, "teams": 22, "major": false }
+        {
+          "name": "Northern Premier League Premier",
+          "nTier": true,
+          "teams": 22,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・Non-League）", "access": "free", "mode": "fullMatch", "note": "クラブによりホーム戦公開" }
+          ]
+        },
+        {
+          "name": "Southern League Premier Central",
+          "nTier": true,
+          "teams": 22,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・Non-League）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
+        {
+          "name": "Southern League Premier South",
+          "nTier": true,
+          "teams": 22,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・Non-League）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
+        {
+          "name": "Isthmian League Premier",
+          "nTier": true,
+          "teams": 22,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ・Non-League）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        }
       ]
     },
     {
@@ -75,7 +124,15 @@
       "name": "Step 5（9部・地域）",
       "group": true,
       "children": [
-        { "name": "Northern League", "nTier": true, "teams": 20, "major": false },
+        {
+          "name": "Northern League",
+          "nTier": true,
+          "teams": 20,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ）", "access": "free", "mode": "fullMatch", "note": "草の根〜セミプロのクラブ配信" }
+          ]
+        },
         { "name": "North West Counties League", "nTier": true, "teams": 24, "major": false },
         { "name": "Northern Counties East League", "nTier": true, "teams": 20, "major": false },
         { "name": "Midland League", "nTier": true, "teams": 20, "major": false },
@@ -84,7 +141,15 @@
         { "name": "Combined Counties League", "nTier": true, "teams": 20, "major": false },
         { "name": "Essex Senior League", "nTier": true, "teams": 20, "major": false },
         { "name": "Southern Counties East League", "nTier": true, "teams": 20, "major": false },
-        { "name": "Wessex League", "nTier": true, "teams": 20, "major": false },
+        {
+          "name": "Wessex League",
+          "nTier": true,
+          "teams": 20,
+          "major": false,
+          "watch": [
+            { "name": "YouTube（クラブ）", "access": "free", "mode": "fullMatch", "note": "クラブにより公開" }
+          ]
+        },
         { "name": "Western League", "nTier": true, "teams": 20, "major": false },
         { "name": "その他 Step 5 リーグ", "nTier": true, "teams": 80, "major": false }
       ]
