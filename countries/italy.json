@@ -6,7 +6,17 @@
       "name": "Serie A / B",
       "group": true,
       "children": [
-        { "name": "Serie A", "gTier": 1, "teams": 20, "major": true },
+        {
+          "name": "Serie A",
+          "gTier": 1,
+          "teams": 20,
+          "major": true,
+          "watch": [
+            { "name": "DAZN Football（YouTube）", "access": "free", "mode": "both", "geo": "配信範囲は回・権利による", "note": "一部試合フルマッチライブ" },
+            { "name": "CazéTV（YouTube）", "access": "free", "mode": "both", "geo": "主にブラジル", "note": "週数試合" },
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
+          ]
+        },
         { "name": "Serie B", "gTier": 2, "teams": 20, "major": false }
       ]
     },
@@ -67,7 +77,15 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "Coppa Italia", "nTier": true, "teams": 44, "major": true },
+        {
+          "name": "Coppa Italia",
+          "nTier": true,
+          "teams": 44,
+          "major": true,
+          "watch": [
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
+          ]
+        },
         { "name": "Supercoppa Italiana", "nTier": true, "teams": 2, "major": true },
         { "name": "Coppa Italia Serie C", "nTier": true, "teams": 60, "major": false }
       ]
