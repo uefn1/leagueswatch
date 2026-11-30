@@ -6,7 +6,15 @@
       "name": "A-League",
       "group": true,
       "children": [
-        { "name": "A-League Men", "gTier": 1, "teams": 13, "major": true }
+        {
+          "name": "A-League Men",
+          "gTier": 1,
+          "teams": 13,
+          "major": true,
+          "watch": [
+            { "name": "SBS On Demand", "access": "free", "mode": "both", "geo": "主にオーストラリア", "note": "登録のみで無料配信" }
+          ]
+        }
       ]
     },
     {
@@ -37,7 +45,15 @@
       "name": "カップ戦",
       "group": true,
       "children": [
-        { "name": "Australia Cup", "nTier": true, "teams": 40, "major": true }
+        {
+          "name": "Australia Cup",
+          "nTier": true,
+          "teams": 40,
+          "major": true,
+          "watch": [
+            { "name": "SBS On Demand", "access": "free", "mode": "both", "geo": "主にオーストラリア", "note": "一部〜決勝など" }
+          ]
+        }
       ]
     }
   ],
@@ -46,7 +62,15 @@
       "name": "A-League Women",
       "group": true,
       "children": [
-        { "name": "A-League Women", "gTier": 1, "teams": 12, "major": true }
+        {
+          "name": "A-League Women",
+          "gTier": 1,
+          "teams": 12,
+          "major": true,
+          "watch": [
+            { "name": "SBS On Demand", "access": "free", "mode": "both", "geo": "主にオーストラリア" }
+          ]
+        }
       ]
     },
     {
