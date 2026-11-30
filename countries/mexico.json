@@ -6,7 +6,16 @@
       "name": "プロ",
       "group": true,
       "children": [
-        { "name": "Liga MX", "gTier": 1, "teams": 18, "major": true },
+        {
+          "name": "Liga MX",
+          "gTier": 1,
+          "teams": 18,
+          "major": true,
+          "watch": [
+            { "name": "Univision / TUDN", "access": "free", "mode": "both", "geo": "主に米国（地上波・無料配信）", "note": "選定試合〜多数カード" },
+            { "name": "公式ライセンス配信（各国）", "access": "paid", "mode": "both", "geo": "国・地域ごとに権利者が異なる" }
+          ]
+        },
         { "name": "Liga de Expansión MX", "gTier": 2, "teams": 15, "major": false },
         { "name": "Liga Premier", "gTier": 3, "teams": 36, "major": false }
       ]
@@ -44,7 +53,15 @@
       "name": "Liga MX Femenil",
       "group": true,
       "children": [
-        { "name": "Liga MX Femenil", "gTier": 1, "teams": 18, "major": true }
+        {
+          "name": "Liga MX Femenil",
+          "gTier": 1,
+          "teams": 18,
+          "major": true,
+          "watch": [
+            { "name": "YouTube / 公式無料枠", "access": "free", "mode": "both", "geo": "配信範囲は回による", "note": "一部試合" }
+          ]
+        }
       ]
     }
   ]
